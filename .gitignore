@@ -1,0 +1,10 @@
+virtenv/
+venv/
+env/
+db.sqlite3
+staticfiles/
+media/
+__pycache__/
+*.pyc
+.env
+static/img/Product Photoes/
