@@ -16,7 +16,7 @@ img, video, iframe {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Pacifico', cursive;
+    font-family: 'Spartan', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 h1{

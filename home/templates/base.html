@@ -1,21 +1,28 @@
 <!DOCTYPE html>
 {% load static %}
-
 <html lang="en">
 
-
 <head>
-    <meta charset = "UTF-8">
-    <meta http-equiv = "X-UA-Compatible" content="IE-edge">
-    <meta name = "viewport" content = "width-device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- FIX: Changed 'width-device-width' to 'width=device-width' -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Swika</title>
-    <link rel="icon" href="{% static '/img/favicon.ico' %}" type="image/x-icon">
-    <link rel="stylesheet"  href="{% static 'Electronic.css' %}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    
+    <link rel="icon" href="{% static 'img/favicon.ico' %}" type="image/x-icon">
 
+    <!-- 1. Import Google Fonts cleanly over HTTPS -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+
+    <!-- 2. Load Bootstrap & FontAwesome FIRST -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <!-- 3. Load your custom Electronic.css LAST so your styles always take priority -->
+    <link rel="stylesheet" href="{% static 'Electronic.css' %}">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 </head>
 
     <body>

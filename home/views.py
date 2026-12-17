@@ -495,6 +495,18 @@ def send_admin_order_notification(user, checkout_phone, checkout_address, order_
         print("--- [TRACE] Admin email sent loop completed successfully! ---")
     except Exception as e:
         print(f"!!! [CRITICAL] Admin mail failed execution block error: {e} !!!")
+    
+    try:
+        send_mail(
+                    subject=subject,
+                    message=email_body,
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    recipient_list=[admin_recipient],
+                    fail_silently=False, # Set to False to catch system crashes
+                )
+        print("--- Admin email dispatched successfully ---")
+    except Exception as e:
+        print(f"🚨 [EMAIL ERROR]: Admin notification failed, order still saved. Details: {e}")
 
 
 def send_customer_order_confirmation(user, checkout_phone, checkout_address, order_items, payment_route, order_id):
@@ -530,3 +542,21 @@ def send_customer_order_confirmation(user, checkout_phone, checkout_address, ord
         print("--- [TRACE] Customer invoice sent loop completed successfully! ---")
     except Exception as e:
         print(f"!!! [CRITICAL] Customer invoice failed execution block error: {e} !!!")
+        
+    try:
+        html_content = render_to_string('order_confirmation.html', context)
+        text_content = strip_tags(html_content)
+                
+        print(f"--- [TRACE] Compiling message bodies. Destination target mail: {user.email} ---")
+                
+        msg = EmailMultiAlternatives(
+        subject=subject, body=text_content, from_email=settings.DEFAULT_FROM_EMAIL, to=[user.email]
+                )
+        msg.attach_alternative(html_content, "text/html")
+                
+                # Set to False to catch token conversion issues
+        msg.send(fail_silently=False) 
+        # ... your existing HTML template rendering and msg.send() code ...
+        print(f"--- Customer invoice sent for Order #{order_id} ---")
+    except Exception as e:
+        print(f"🚨 [EMAIL ERROR]: Customer invoice failed, order still saved. Details: {e}")

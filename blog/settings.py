@@ -23,21 +23,21 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-
+"""
 if os.environ.get('DEBUG', 'False').lower() in ['true', '1']:
     SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-@$rn9^b)j108wc-c9a0p4zonh%v52cm@ch*5jqh!muf!5z79d5')
 else:
     SECRET_KEY = os.environ['SECRET_KEY']  # Will throw a KeyError if missing in production
     
-
+"""
 
     
-#SECRET_KEY =  'django-insecure-@$rn9^b)j108wc-c9a0p4zonh%v52cm@ch*5jqh!muf!5z79d5'
+SECRET_KEY =  'django-insecure-@$rn9^b)j108wc-c9a0p4zonh%v52cm@ch*5jqh!muf!5z79d5'
 
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get('DEBUG', 'False') == 'True'
-#DEBUG = 'True'
+#DEBUG = os.environ.get('DEBUG', 'False') == 'True'
+DEBUG = 'True'
 
 ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.appliku.app', 'swika.appliku.app',  'swika.applikuapp.com', '.swika.com.np', 'swika.com.np', '://swika.com.np',]
 
@@ -60,6 +60,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'home',
     'cart',
+    'anymail',
 ]
 
 MIDDLEWARE = [
@@ -165,8 +166,12 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 LOGIN_URL = 'login'
 
 # Email Server Routing Configuration
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+ANYMAIL = {
+    "BREVO_API_KEY": os.environ.get("BREVO_API_KEY"),
+}
 
+EMAIL_BACKEND = 'anymail.backends.brevo.EmailBackend'
+SERVER_EMAIL = "swikahandmade@gmail.com"
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
@@ -180,3 +185,5 @@ DEFAULT_FROM_EMAIL = f'Swika Estore <{os.environ.get("EMAIL_HOST_USER")}>'
 # For immediate testing without a real email server, uncomment the line below 
 # to log the emails straight to your terminal console window instead:
 # EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+EMAIL_TIMEOUT = 5
